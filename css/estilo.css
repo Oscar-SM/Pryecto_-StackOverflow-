@@ -1,0 +1,1056 @@
+/* =========================================================
+   DevConnect - hoja de estilos
+   Tema: Windows 95. La idea es que la web parezca un escritorio
+   antiguo: fondo verde azulado, ventanas grises con relieve,
+   barra de titulo azul y botones "en 3D".
+   ========================================================= */
+
+/* iconos de Font Awesome y una letra pixelada para los titulos */
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css');
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+/* colores y medidas que se repiten.
+   se guardan en variables (--nombre) y luego se usan con var(--nombre),
+   asi si quiero cambiar un color solo lo cambio aqui */
+:root {
+    --escritorio: #008080;   /* el verde azulado del fondo de windows */
+    --gris: #c0c0c0;         /* gris de las ventanas */
+    --gris-oscuro: #808080;
+    --negro: #000000;
+    --blanco: #ffffff;
+    --azul: #000080;         /* azul de la barra de titulo */
+    --azul-claro: #1084d0;
+    --amarillo: #ffffe1;     /* amarillo de los "tooltips" */
+    --rojo: #aa0000;
+    --verde: #006400;
+    --letra: Tahoma, Verdana, 'MS Sans Serif', Arial, sans-serif;
+    --letra-pixel: 'VT323', 'Courier New', monospace;
+    --iconos: 'Font Awesome 6 Free';
+}
+
+/* ---------- relieve tipico de windows 95 ----------
+   "relieve" = el elemento sale hacia fuera (botones, ventanas)
+   "hundido" = el elemento va hacia dentro (campos de texto, cajas blancas)
+   se consigue poniendo los bordes de arriba/izquierda claros y los de abajo/derecha oscuros */
+
+input[type="submit"],
+.boton,
+.pregunta,
+.caja,
+.detalle,
+.perfil,
+form.formulario {
+    border: 2px solid;
+    border-color: var(--blanco) var(--negro) var(--negro) var(--blanco);
+    box-shadow: inset -1px -1px var(--gris-oscuro), inset 1px 1px #dfdfdf;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea,
+.respuesta,
+.chat,
+.vacio,
+.contadores,
+.estadisticas {
+    border: 2px solid;
+    border-color: var(--gris-oscuro) var(--blanco) var(--blanco) var(--gris-oscuro);
+    box-shadow: inset 1px 1px var(--negro);
+}
+
+/* ---------- base ---------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--escritorio);
+    color: var(--negro);
+    font-family: var(--letra);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* los titulos van con la letra pixelada */
+h1, h2, h3 {
+    font-family: var(--letra-pixel);
+    font-weight: normal;
+    margin: 0 0 12px;
+    line-height: 1.1;
+}
+
+h1 {
+    font-size: 34px;
+}
+
+h2 {
+    font-size: 26px;
+    margin-top: 24px;
+}
+
+h3 {
+    font-size: 22px;
+}
+
+a {
+    color: var(--azul);
+}
+
+code, pre {
+    font-family: 'Courier New', monospace;
+    background: var(--blanco);
+}
+
+/* ---------- barra de arriba (como la barra de tareas) ---------- */
+header {
+    background: var(--gris);
+    border-bottom: 2px solid var(--negro);
+    box-shadow: inset 0 1px var(--blanco);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.barra {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 6px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* el logo parece el boton de "Inicio" */
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 10px;
+    color: var(--negro);
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: auto;
+    border: 2px solid;
+    border-color: var(--blanco) var(--negro) var(--negro) var(--blanco);
+    box-shadow: inset -1px -1px var(--gris-oscuro);
+}
+
+/* icono de windows delante del logo */
+.logo::before {
+    content: "\f17a";
+    font-family: 'Font Awesome 6 Brands';
+    font-weight: 400;
+    color: var(--azul);
+}
+
+.logo-icono {
+    font-family: var(--letra-pixel);
+    font-size: 20px;
+}
+
+.logo strong {
+    color: var(--azul);
+}
+
+/* el usuario va en una cajita hundida, como el reloj de windows */
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 10px;
+    border: 1px solid;
+    border-color: var(--gris-oscuro) var(--blanco) var(--blanco) var(--gris-oscuro);
+}
+
+.salir {
+    color: var(--negro);
+    text-decoration: none;
+}
+
+.salir::before {
+    content: "\f011";
+    font-family: var(--iconos);
+    font-weight: 900;
+    color: var(--rojo);
+    margin-right: 5px;
+}
+
+/* ---------- avatar con la inicial ---------- */
+.avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background: var(--azul);
+    color: var(--blanco);
+    font-family: var(--letra-pixel);
+    font-size: 20px;
+    flex-shrink: 0;
+    border: 2px solid;
+    border-color: var(--blanco) var(--negro) var(--negro) var(--blanco);
+}
+
+.avatar.grande {
+    width: 72px;
+    height: 72px;
+    font-size: 44px;
+}
+
+.avatar.mini {
+    width: 20px;
+    height: 20px;
+    font-size: 14px;
+    border-width: 1px;
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
+/* ---------- menu lateral + contenido ---------- */
+.layout {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.lateral {
+    width: 200px;
+    flex-shrink: 0;
+}
+
+/* el menu es una ventanita de "explorador" */
+.lateral nav {
+    display: flex;
+    flex-direction: column;
+    background: var(--gris);
+    padding: 0 3px 6px;
+    position: sticky;
+    top: 70px;
+    border: 2px solid;
+    border-color: var(--blanco) var(--negro) var(--negro) var(--blanco);
+    box-shadow: inset -1px -1px var(--gris-oscuro);
+}
+
+/* barra de titulo de la ventana del menu */
+.lateral nav::before {
+    content: "Explorador";
+    display: block;
+    background: var(--azul);
+    color: var(--blanco);
+    font-weight: bold;
+    padding: 3px 6px;
+    margin: 3px 0 6px;
+}
+
+.lateral a {
+    color: var(--negro);
+    text-decoration: none;
+    padding: 4px 8px;
+}
+
+/* cada opcion del menu lleva su icono */
+.lateral a::before {
+    font-family: var(--iconos);
+    font-weight: 900;
+    display: inline-block;
+    width: 22px;
+    color: #c8a000;
+}
+
+/* [href*="..."] coge los enlaces cuyo href contiene ese texto,
+   asi cada opcion tiene su icono sin tocar el PHP.
+   el content es el codigo del icono en Font Awesome */
+
+/* Preguntas: carpeta */
+.lateral a[href*="preguntas.php"]::before {
+    content: "\f07b";
+}
+
+/* Mis preguntas: carpeta abierta */
+.lateral a[href*="mis_preguntas"]::before {
+    content: "\f07c";
+}
+
+/* Hacer una pregunta: lapiz */
+.lateral a[href*="nueva_pregunta"]::before {
+    content: "\f044";
+    color: var(--azul);
+}
+
+/* Amigos: personas */
+.lateral a[href*="amigos"]::before {
+    content: "\f500";
+    color: var(--verde);
+}
+
+/* la pagina en la que estas sale seleccionada en azul, como en windows */
+.lateral a:hover,
+.lateral a.activo {
+    background: var(--azul);
+    color: var(--blanco);
+}
+
+/* el contenido es la ventana principal */
+main {
+    flex: 1;
+    min-width: 0;
+    background: var(--gris);
+    padding: 0 16px 20px;
+    border: 2px solid;
+    border-color: var(--blanco) var(--negro) var(--negro) var(--blanco);
+    box-shadow: inset -1px -1px var(--gris-oscuro), inset 1px 1px #dfdfdf;
+    position: relative;
+}
+
+/* barra de titulo azul de la ventana principal.
+   ::before mete un elemento antes del contenido sin tener que ponerlo en el HTML */
+main::before {
+    content: "DevConnect.exe";
+    display: block;
+    font-weight: bold;
+    background: linear-gradient(90deg, var(--azul), var(--azul-claro));
+    color: var(--blanco);
+    padding: 4px 8px;
+    margin: 3px -13px 16px;
+}
+
+/* boton de cerrar (la X) de la barra de titulo, solo decorativo */
+main::after {
+    content: "\f00d";
+    font-family: var(--iconos);
+    font-weight: 900;
+    position: absolute;
+    top: 7px;
+    right: 8px;
+    width: 20px;
+    height: 18px;
+    line-height: 14px;
+    text-align: center;
+    font-size: 11px;
+    background: var(--gris);
+    border: 2px solid;
+    border-color: var(--blanco) var(--negro) var(--negro) var(--blanco);
+}
+
+/* titulo de la pagina con un boton al lado */
+.cabecera-pagina {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.cabecera-pagina h1 {
+    margin: 0;
+}
+
+/* ---------- preguntas, respuestas y usuarios ---------- */
+.pregunta {
+    background: var(--gris);
+    padding: 12px;
+    margin-bottom: 12px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+}
+
+/* las respuestas son cajas blancas hundidas */
+.respuesta {
+    background: var(--blanco);
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+/* likes y respuestas en una cajita blanca con iconos */
+.contadores,
+.estadisticas {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 105px;
+    background: var(--blanco);
+    padding: 6px 8px;
+    font-size: 13px;
+}
+
+.contadores span::before,
+.estadisticas span::before {
+    font-family: var(--iconos);
+    font-weight: 900;
+    margin-right: 6px;
+}
+
+.contadores span:first-child::before,
+.estadisticas span:first-child::before {
+    content: "\f004";   /* corazon */
+    color: #d00000;
+}
+
+.contadores span:last-child::before,
+.estadisticas span:last-child::before {
+    content: "\f086";   /* bocadillos */
+    color: var(--azul);
+}
+
+.cuerpo {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.cuerpo.persona {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* titulo de cada pregunta con un icono de documento */
+.titulo,
+.titulo-pregunta {
+    display: block;
+    font-weight: bold;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.titulo::before,
+.titulo-pregunta::before {
+    content: "\f15c";
+    font-family: var(--iconos);
+    font-weight: 400;
+    margin-right: 6px;
+    color: var(--negro);
+}
+
+.info {
+    color: #404040;
+    font-size: 12px;
+}
+
+.descripcion {
+    white-space: pre-wrap;
+    margin: 12px 0;
+}
+
+.acciones {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* caja normal: ver pregunta, formularios, perfil */
+.caja,
+.detalle {
+    background: var(--gris);
+    padding: 16px;
+    margin-bottom: 18px;
+}
+
+/* ---------- me gusta ---------- */
+/* el boton de like es un <input> y no puede llevar icono,
+   asi que el corazon se le pone al formulario que lo envuelve */
+form[action*="dar_like"] {
+    position: relative;
+    display: inline-block;
+}
+
+form[action*="dar_like"]::before {
+    content: "\f004";
+    font-family: var(--iconos);
+    font-weight: 400;        /* 400 = corazon vacio */
+    color: #d00000;
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;    /* el icono no se puede clicar, asi el click llega al boton */
+}
+
+/* si ya has dado like, el corazon sale relleno.
+   :has(.quitar) = "si el formulario tiene dentro el boton con clase quitar" */
+form[action*="dar_like"]:has(.quitar)::before {
+    font-weight: 900;
+}
+
+form[action*="dar_like"] input[type="submit"] {
+    padding-left: 30px;
+}
+
+/* ---------- adjuntos ---------- */
+.adjuntos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+}
+
+.imagen-adjunta {
+    max-width: 160px;
+    max-height: 120px;
+    display: block;
+    border: 2px solid;
+    border-color: var(--gris-oscuro) var(--blanco) var(--blanco) var(--gris-oscuro);
+}
+
+.archivo-adjunto {
+    color: var(--negro);
+    text-decoration: none;
+    padding: 2px 6px;
+}
+
+.archivo-adjunto::before {
+    content: "\f0c6";   /* clip */
+    font-family: var(--iconos);
+    font-weight: 900;
+    margin-right: 5px;
+}
+
+.archivo-adjunto:hover {
+    background: var(--azul);
+    color: var(--blanco);
+}
+
+/* ---------- formularios ---------- */
+form.formulario {
+    background: var(--gris);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: 760px;
+}
+
+label {
+    font-weight: bold;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* campos de texto blancos y hundidos */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+    width: 100%;
+    padding: 5px 8px;
+    font: inherit;
+    background: var(--blanco);
+    color: var(--negro);
+    border-radius: 0;
+}
+
+/* campo para subir archivos: el texto "sin archivos" va en una caja blanca hundida */
+input[type="file"] {
+    font: inherit;
+    width: 100%;
+    max-width: 480px;
+    background: var(--blanco);
+    padding: 3px;
+    border: 2px solid;
+    border-color: var(--gris-oscuro) var(--blanco) var(--blanco) var(--gris-oscuro);
+    box-shadow: inset 1px 1px var(--negro);
+}
+
+/* el boton "Elegir archivos" con el mismo relieve que el resto de botones.
+   ::file-selector-button es la parte del boton dentro del input file */
+input[type="file"]::file-selector-button {
+    font: inherit;
+    background: var(--gris);
+    color: var(--negro);
+    padding: 3px 14px;
+    margin-right: 10px;
+    cursor: pointer;
+    border: 2px solid;
+    border-color: var(--blanco) var(--negro) var(--negro) var(--blanco);
+    box-shadow: inset -1px -1px var(--gris-oscuro), inset 1px 1px #dfdfdf;
+}
+
+/* al pulsarlo se hunde */
+input[type="file"]::file-selector-button:active {
+    border-color: var(--negro) var(--blanco) var(--blanco) var(--negro);
+    box-shadow: inset 1px 1px var(--gris-oscuro);
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+    outline: 1px dotted var(--negro);
+    outline-offset: -4px;
+}
+
+/* botones grises en relieve */
+input[type="submit"],
+.boton {
+    display: inline-block;
+    background: var(--gris);
+    color: var(--negro);
+    padding: 4px 16px;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 0;
+}
+
+/* al pulsar, el boton se "hunde" */
+input[type="submit"]:active,
+.boton:active {
+    border-color: var(--negro) var(--blanco) var(--blanco) var(--negro);
+    box-shadow: inset 1px 1px var(--gris-oscuro);
+}
+
+input[type="submit"]:focus-visible,
+.boton:focus-visible {
+    outline: 1px dotted var(--negro);
+    outline-offset: -5px;
+}
+
+/* algunos enlaces con aspecto de boton llevan icono segun a donde van */
+.boton::before {
+    font-family: var(--iconos);
+    font-weight: 900;
+    margin-right: 6px;
+}
+
+/* boton de hacer pregunta: + */
+.boton[href*="nueva_pregunta"]::before {
+    content: "\f067";
+}
+
+/* boton de editar: lapiz */
+.boton[href*="editar"]::before {
+    content: "\f044";
+}
+
+/* boton del chat: bocadillos */
+.boton[href*="chat"]::before {
+    content: "\f086";
+    color: var(--azul);
+}
+
+/* boton de amigos: personas */
+.boton[href*="amigos"]::before {
+    content: "\f500";
+}
+
+.boton.secundario {
+    font-weight: normal;
+}
+
+/* boton de borrar con el texto en rojo */
+input[type="submit"].peligro {
+    color: var(--rojo);
+    font-weight: bold;
+}
+
+input[type="submit"].grande {
+    width: 100%;
+    margin-top: 14px;
+    padding: 7px;
+    font-weight: bold;
+}
+
+form.en-linea {
+    display: inline;
+}
+
+/* buscadores */
+.buscador {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.buscador input[type="text"] {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* formulario del chat en una sola linea */
+form[action*="enviar_mensaje"] {
+    display: flex;
+    gap: 8px;
+}
+
+/* ---------- mensajes ---------- */
+/* los mensajes parecen los avisos de windows, con su icono */
+.error,
+.ok {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    margin: 0 0 12px;
+    background: var(--gris);
+    border: 2px solid;
+    border-color: var(--blanco) var(--negro) var(--negro) var(--blanco);
+}
+
+.error::before,
+.ok::before {
+    font-family: var(--iconos);
+    font-weight: 900;
+    font-size: 22px;
+}
+
+.error::before {
+    content: "\f057";   /* circulo con X */
+    color: #d00000;
+}
+
+.ok::before {
+    content: "\f058";   /* circulo con check */
+    color: var(--verde);
+}
+
+/* cuando no hay nada que mostrar */
+.vacio {
+    background: var(--blanco);
+    padding: 20px;
+    text-align: center;
+    color: #404040;
+    margin-bottom: 12px;
+}
+
+.vacio::before {
+    content: "\f05a";   /* i de informacion */
+    font-family: var(--iconos);
+    font-weight: 900;
+    color: var(--azul);
+    margin-right: 8px;
+}
+
+/* etiquetas pequeñas (solicitud pendiente, sois amigos...) */
+.etiqueta {
+    display: inline-block;
+    font-size: 12px;
+    padding: 2px 8px;
+    background: var(--blanco);
+    border: 1px solid var(--gris-oscuro);
+}
+
+.etiqueta.verde {
+    color: var(--verde);
+    font-weight: bold;
+}
+
+.etiqueta.verde::before {
+    content: "\f00c";
+    font-family: var(--iconos);
+    font-weight: 900;
+    margin-right: 4px;
+}
+
+/* ---------- perfil ---------- */
+.perfil {
+    background: var(--gris);
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.perfil h1 {
+    margin: 0;
+}
+
+.perfil .acciones {
+    margin-left: auto;
+}
+
+/* ---------- chat ---------- */
+.chat {
+    background: var(--blanco);
+    padding: 12px;
+    height: 400px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+/* el enlace de "Actualizar mensajes" del chat con aspecto de boton de windows
+   (se selecciona por el enlace que va a chat.php dentro de un parrafo) */
+main > p > a[href*="chat.php"] {
+    display: inline-block;
+    background: var(--gris);
+    color: var(--negro);
+    text-decoration: none;
+    padding: 4px 14px;
+    border: 2px solid;
+    border-color: var(--blanco) var(--negro) var(--negro) var(--blanco);
+    box-shadow: inset -1px -1px var(--gris-oscuro), inset 1px 1px #dfdfdf;
+}
+
+/* icono de recargar delante */
+main > p > a[href*="chat.php"]::before {
+    content: "\f2f9";
+    font-family: var(--iconos);
+    font-weight: 900;
+    color: var(--verde);
+    margin-right: 6px;
+}
+
+/* al pulsarlo se hunde como los demas botones */
+main > p > a[href*="chat.php"]:active {
+    border-color: var(--negro) var(--blanco) var(--blanco) var(--negro);
+    box-shadow: inset 1px 1px var(--gris-oscuro);
+}
+
+/* los mensajes del otro son grises y los mios amarillos (como los tooltips) */
+.mensaje {
+    max-width: 70%;
+    padding: 6px 10px;
+    background: var(--gris);
+    border: 1px solid var(--negro);
+    overflow-wrap: anywhere;
+}
+
+.mensaje.mio {
+    align-self: flex-end;
+    background: var(--amarillo);
+}
+
+.mensaje .info {
+    display: block;
+    font-size: 11px;
+}
+
+/* ---------- login y registro ---------- */
+body.portada {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* la tarjeta es una ventana de "instalacion" de windows */
+.tarjeta-auth {
+    background: var(--gris);
+    display: flex;
+    flex-wrap: wrap;
+    width: 70%;
+    max-width: 1300px;
+    min-height: 500px;
+    align-content: flex-start;   /* para que la barra de titulo no se estire */
+    padding: 3px;
+    border: 2px solid;
+    border-color: var(--blanco) var(--negro) var(--negro) var(--blanco);
+    box-shadow: inset -1px -1px var(--gris-oscuro), inset 1px 1px #dfdfdf;
+}
+
+/* barra de titulo de la ventana del login */
+.tarjeta-auth::before {
+    content: "Bienvenido a DevConnect";
+    font-weight: bold;
+    flex-basis: 100%;
+    background: linear-gradient(90deg, var(--azul), var(--azul-claro));
+    color: var(--blanco);
+    font-size: 17px;
+    padding: 6px 10px;
+}
+
+/* lado izquierdo azul con el texto de bienvenida */
+.lado-azul {
+    background: var(--azul);
+    color: var(--blanco);
+    padding: 36px 34px;
+    width: 40%;
+    min-height: 420px;
+    margin: 16px 0 16px 16px;
+}
+
+.lado-azul h1 {
+    font-size: 48px;
+}
+
+.lado-azul p {
+    font-size: 17px;
+}
+
+.lado-azul li {
+    font-size: 17px;
+}
+
+.lado-azul ul {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0 0;
+}
+
+.lado-azul li {
+    margin-bottom: 8px;
+}
+
+/* cada punto de la lista lleva un check */
+.lado-azul li::before {
+    content: "\f00c";
+    font-family: var(--iconos);
+    font-weight: 900;
+    color: #7fff7f;
+    margin-right: 8px;
+}
+
+.lado-form {
+    padding: 40px 44px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-size: 16px;
+}
+
+/* en el login todo un poco mas grande para que se lea mejor */
+.lado-form h2 {
+    font-size: 32px;
+}
+
+.lado-form label {
+    font-size: 16px;
+    margin-top: 12px;
+}
+
+.lado-form input[type="text"],
+.lado-form input[type="email"],
+.lado-form input[type="password"] {
+    padding: 12px 10px;
+    font-size: 16px;
+}
+
+.lado-form input[type="submit"].grande {
+    padding: 12px;
+    font-size: 17px;
+}
+
+.lado-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cambio {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 15px;
+}
+
+/* ---------- pie ---------- */
+footer {
+    text-align: center;
+    color: var(--blanco);
+    font-size: 12px;
+    padding: 20px;
+}
+
+/* ---------- version movil ----------
+   todo lo de dentro solo se aplica si la pantalla mide 760px o menos */
+@media (max-width: 760px) {
+    .layout {
+        flex-direction: column;
+        padding-top: 14px;
+    }
+
+    .lateral {
+        width: 100%;
+    }
+
+    .lateral nav {
+        position: static;
+    }
+
+    main {
+        width: 100%;
+    }
+
+    /* la barra de arriba baja a dos lineas si no cabe */
+    .barra {
+        flex-wrap: wrap;
+        padding: 6px 10px;
+    }
+
+    .usuario {
+        font-size: 13px;
+    }
+
+    /* titulos mas pequeños para que quepan en la pantalla */
+    h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    main {
+        padding: 0 10px 16px;
+    }
+
+    main::before {
+        margin: 3px -7px 14px;
+    }
+
+        /* en movil la ventana del login ocupa todo el ancho */
+    body.portada {
+        padding: 10px;
+        align-items: flex-start;
+    }
+
+    .tarjeta-auth {
+        width: 100%;
+        min-height: 0;
+    }
+
+    /* el bloque azul va arriba, sin salirse por los lados */
+    .lado-azul {
+        width: auto;
+        flex-basis: 100%;
+        min-height: 0;
+        margin: 10px 10px 0;
+        padding: 22px 20px;
+    }
+
+    .lado-azul h1 {
+        font-size: 36px;
+    }
+
+    .lado-azul p,
+    .lado-azul li {
+        font-size: 15px;
+    }
+
+    .lado-form {
+        padding: 22px 20px;
+    }
+
+    .lado-form h2 {
+        font-size: 28px;
+    }
+
+    .pregunta {
+        flex-direction: column;
+    }
+
+    .contadores,
+    .estadisticas {
+        flex-direction: row;
+        gap: 14px;
+    }
+
+    .perfil .acciones {
+        margin-left: 0;
+    }
+}
